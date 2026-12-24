@@ -2,14 +2,19 @@
 
 A shared text pad in the browser. Everyone who opens the same path sees each other's typing live.
 
+## Screenshots
+
+**Light**
+
 ![Scratchpad in light theme](docs/light.png)
 
-<details>
-<summary>Dark theme</summary>
+**Dark**
 
 ![Scratchpad in dark theme](docs/dark.png)
 
-</details>
+**Mobile**
+
+<img src="docs/mobile.png" alt="Scratchpad on a phone-sized screen" width="300">
 
 ## Run
 
