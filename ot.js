@@ -1,5 +1,5 @@
 // An op replaces `del` characters at `pos` with `ins`.
-// These functions run on the server and are also inlined into index.html.
+// These functions run on the server and are also bundled into the client.
 
 function apply(text, op) {
   return text.slice(0, op.pos) + op.ins + text.slice(op.pos + op.del);
@@ -24,4 +24,4 @@ function transform(a, b, after) {
   return { pos: start, del: a.del ? Math.max(0, end - start) : 0, ins: a.ins };
 }
 
-module.exports = { apply, diff, transform };
+export { apply, diff, transform };

@@ -2,6 +2,15 @@
 
 A shared text pad in the browser. Everyone who opens the same path sees each other's typing live.
 
+![Scratchpad in light theme](docs/light.png)
+
+<details>
+<summary>Dark theme</summary>
+
+![Scratchpad in dark theme](docs/dark.png)
+
+</details>
+
 ## Run
 
 Needs a recent version of Node.js.
@@ -13,7 +22,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000/any-slug`. The server also prints the URL for other devices on your network.
+`npm start` builds the client, then starts the server. Open `http://localhost:3000/any-slug`. The server also prints the URL for other devices on your network.
 
 Each path is a separate pad, created when someone opens it. To use another port:
 
@@ -26,7 +35,8 @@ PORT=8080 npm start
 | File | Role |
 | --- | --- |
 | `server.js` | Serves the page and syncs edits over WebSockets |
-| `index.html` | Full-screen text box and client logic |
+| `src/App.jsx` | The page, built with React and [shadcn/ui](https://ui.shadcn.com) |
+| `src/sync.js` | Client side of the sync |
 | `ot.js` | Diffs and merges edits, shared by server and client |
 
 The client sends only what changed, not the whole text. The server adjusts each edit for any it hadn't seen yet, then broadcasts it, so people can type at the same time without overwriting each other. Clients reconnect automatically if the connection drops.
